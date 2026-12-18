@@ -991,6 +991,21 @@ document.addEventListener(
 
 
 
+
+<!-- PWA Service Worker: root scope on Cloudflare Pages -->
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" })
+            .then(registration => {
+                console.info("[SmartPrint] Offline support ready:", registration.scope);
+                registration.update().catch(() => {});
+            })
+            .catch(error => console.warn("[SmartPrint] Service Worker unavailable:", error));
+    });
+}
+</script>
+
 </body>
 
 </html>
