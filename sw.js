@@ -72,7 +72,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const appCode = /\\.(?:js|css)$/.test(url.pathname) ||
+  const appCode = /\.(?:js|css)$/.test(url.pathname) ||
     url.pathname.endsWith("/index.html") ||
     url.pathname.endsWith("/manifest.json") ||
     url.pathname.endsWith("/sw.js");
